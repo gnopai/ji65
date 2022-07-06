@@ -124,7 +124,7 @@ class TestDirectiveParserTest {
         ));
 
         assertEquals(token(EOF), parseException.getToken());
-        assertEquals("Failed to parse token", parseException.getMessage());
+        assertEquals("Failed to parse token of type \"EOF\"", parseException.getMessage());
     }
 
     @Test

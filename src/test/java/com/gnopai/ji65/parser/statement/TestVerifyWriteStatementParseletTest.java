@@ -120,6 +120,6 @@ class TestVerifyWriteStatementParseletTest {
         ));
 
         assertEquals(token(EOL), exception.getToken());
-        assertEquals("Failed to parse token", exception.getMessage());
+        assertEquals("Failed to parse token of type \"EOL\"", exception.getMessage());
     }
 }

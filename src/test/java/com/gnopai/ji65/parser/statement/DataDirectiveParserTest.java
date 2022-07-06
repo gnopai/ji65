@@ -127,7 +127,7 @@ class DataDirectiveParserTest {
                 token(EOL)
         ));
         assertEquals(EOL, exception.getTokenType());
-        assertEquals("Failed to parse token", exception.getMessage());
+        assertEquals("Failed to parse token of type \"EOL\"", exception.getMessage());
     }
 
     @ParameterizedTest
@@ -140,7 +140,7 @@ class DataDirectiveParserTest {
                 token(EOL)
         ));
         assertEquals(EOL, exception.getTokenType());
-        assertEquals("Failed to parse token", exception.getMessage());
+        assertEquals("Failed to parse token of type \"EOL\"", exception.getMessage());
     }
 
     @ParameterizedTest
@@ -152,6 +152,6 @@ class DataDirectiveParserTest {
                 token(INSTRUCTION)
         ));
         assertEquals(INSTRUCTION, exception.getTokenType());
-        assertEquals("Failed to parse token", exception.getMessage());
+        assertEquals("Failed to parse token of type \"INSTRUCTION\"", exception.getMessage());
     }
 }

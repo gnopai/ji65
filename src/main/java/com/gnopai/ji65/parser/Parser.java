@@ -83,7 +83,8 @@ public class Parser {
     }
 
     private ParseException error(Token token) {
-        return tokenStream.error(token, "Failed to parse token");
+        String message = String.format("Failed to parse token of type \"%s\"", token.getType(), token.getValue());
+        return tokenStream.error(token, message);
     }
 
     public ParseException error(String message) {

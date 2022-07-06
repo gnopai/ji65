@@ -38,7 +38,7 @@ class ReserveDirectiveParserTest {
                 token(EOL)
         ));
         assertEquals(EOL, exception.getTokenType());
-        assertEquals("Failed to parse token", exception.getMessage());
+        assertEquals("Failed to parse token of type \"EOL\"", exception.getMessage());
     }
 
     @Test
