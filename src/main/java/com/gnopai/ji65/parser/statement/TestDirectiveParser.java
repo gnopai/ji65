@@ -11,6 +11,8 @@ import static com.gnopai.ji65.DirectiveType.TEST;
 import static com.gnopai.ji65.DirectiveType.TEST_END;
 
 public class TestDirectiveParser implements StatementParselet {
+    private final TestSafeStatementChecker testSafeStatementChecker = new TestSafeStatementChecker();
+
     @Override
     public Statement parse(Token token, Parser parser) {
         Token testName = parser.consume(TokenType.IDENTIFIER, "Expected test identifier");
@@ -37,7 +39,7 @@ public class TestDirectiveParser implements StatementParselet {
         // TODO use separate test parser that's more specific? Maybe get rid of the instanceof?
         // This would also be helpful for making sure we only parse test statements inside test blocks, and not elsewhere.
         Statement statement = parser.statement();
-        if (!(statement instanceof TestStatement)) {
+        if (!statement.accept(testSafeStatementChecker)) {
             throw parser.error("Only test statements are allowed in test blocks");
         }
         return statement;
