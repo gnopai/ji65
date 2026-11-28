@@ -42,7 +42,7 @@ class TestRunStatementParseletTest {
         ));
 
         assertEquals(token(AND), parseException.getToken());
-        assertEquals("Failed to parse token", parseException.getMessage());
+        assertEquals("Failed to parse token of type \"AND\"", parseException.getMessage());
     }
 
     @Test
@@ -53,7 +53,7 @@ class TestRunStatementParseletTest {
         ));
 
         assertEquals(token(EOL), parseException.getToken());
-        assertEquals("Failed to parse token", parseException.getMessage());
+        assertEquals("Failed to parse token of type \"EOL\"", parseException.getMessage());
     }
 
     @Test

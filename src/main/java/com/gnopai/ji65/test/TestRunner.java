@@ -1,6 +1,7 @@
 package com.gnopai.ji65.test;
 
 import com.gnopai.ji65.Address;
+import com.gnopai.ji65.CpuStatusPrinter;
 import com.gnopai.ji65.Program;
 import com.gnopai.ji65.interpreter.EndProgramAtRtsOnEmptyStack;
 import com.gnopai.ji65.interpreter.Interpreter;
@@ -26,16 +27,20 @@ public class TestRunner {
 
     private void runTest(Test test, Program program) {
         TestableCpu cpu = new TestableCpu();
-        test.getSteps().stream()
-                .map(TestStep::getWatchedAddresses)
-                .flatMap(List::stream)
-                .distinct()
-                .forEach(cpu::addWatch);
+        try {
+            test.getSteps().stream()
+                    .map(TestStep::getWatchedAddresses)
+                    .flatMap(List::stream)
+                    .distinct()
+                    .forEach(cpu::addWatch);
 
-        cpu.load(program);
-        testResultTracker.startTest(test);
-        test.getSteps()
-                .forEach(step -> step.run(this, cpu));
+            cpu.load(program);
+            testResultTracker.startTest(test);
+            test.getSteps()
+                    .forEach(step -> step.run(this, cpu));
+        } catch (Exception e) {
+            new CpuStatusPrinter().printStatus(cpu, e);
+        }
     }
 
     void runStep(TestableCpu cpu, SetValue setValue) {
