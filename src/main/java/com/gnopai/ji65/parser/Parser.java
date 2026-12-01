@@ -24,14 +24,19 @@ public class Parser {
 
     public List<Statement> parse() {
         List<Statement> statements = new ArrayList<>();
-        while (tokenStream.hasMore()) {
-            statements.add(statement());
+        Token token = nextNonEndOfLineToken();
+        while (token != null && !TokenType.EOF.equals(token.getType())) {
+            statements.add(statement(token));
+            token = nextNonEndOfLineToken();
         }
         return List.copyOf(statements);
     }
 
     public Statement statement() {
-        Token token = nextNonEndOfLineToken();
+        return statement(nextNonEndOfLineToken());
+    }
+
+    private Statement statement(Token token) {
         return parseletFactory.getStatementParselet(token.getType())
                 .map(statementParselet -> statementParselet.parse(token, this))
                 .orElseThrow(() -> error(token));
@@ -39,7 +44,7 @@ public class Parser {
 
     private Token nextNonEndOfLineToken() {
         Token token = tokenStream.consume();
-        while (TokenType.EOL.equals(token.getType())) {
+        while (token != null && TokenType.EOL.equals(token.getType())) {
             token = tokenStream.consume();
         }
         return token;
@@ -83,6 +88,7 @@ public class Parser {
     }
 
     private ParseException error(Token token) {
+        //String message = String.format("Failed to parse token of type \"%s\": \"%s\"", token.getType(), token.getValue());
         String message = String.format("Failed to parse token of type \"%s\"", token.getType(), token.getValue());
         return tokenStream.error(token, message);
     }

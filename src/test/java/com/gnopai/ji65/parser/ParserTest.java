@@ -105,7 +105,9 @@ class ParserTest {
                 token(TokenType.EOL),
                 token(TokenType.EOL),
                 token2,
-                token3
+                token3,
+                token(TokenType.EOL),
+                token(TokenType.EOL)
         );
         Parser parser = new Parser(parseletFactory, tokenStream);
 
